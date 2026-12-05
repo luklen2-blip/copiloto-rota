@@ -350,6 +350,30 @@ export default function HomePage() {
 
       {/* Conteúdo Principal */}
       <main className="flex-1 mx-auto w-full max-w-4xl p-4 sm:p-6 space-y-6">
+        {!subscriptionStatus.isPro && (
+          <section className="rounded-2xl border border-emerald-500/30 bg-gradient-to-r from-emerald-950/70 via-slate-900 to-slate-900 p-4 sm:p-5 shadow-lg">
+            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+              <div>
+                <span className="inline-block rounded-full bg-emerald-500/15 px-2.5 py-0.5 text-xs font-semibold text-emerald-300 mb-1.5">
+                  7 dias grátis · R$ 19,90/mês no PIX
+                </span>
+                <h2 className="text-base sm:text-lg font-bold text-white leading-snug">
+                  Descubra seu Lucro Líquido Real em 5 segundos
+                </h2>
+                <p className="text-xs sm:text-sm text-slate-300 mt-0.5">
+                  Controle combustível, desgaste por km, metas e defesa anti-bloqueio direto no celular.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setIsUpgradeModalOpen(true)}
+                className="shrink-0 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm px-4 py-2.5 transition cursor-pointer"
+              >
+                Testar 7 Dias Grátis →
+              </button>
+            </div>
+          </section>
+        )}
         {activeTab === "closure" ? (
           <>
             {/* 1. Card Principal de Fechamento com IA */}
